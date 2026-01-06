@@ -1,0 +1,279 @@
+/* src/InspiriaHome.css */
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;500;700;900&display=swap');
+
+:root {
+  --bg-dark: #0a0a16;
+  --glass: rgba(255, 255, 255, 0.05);
+  --glass-border: rgba(255, 255, 255, 0.1);
+  --primary: #8b5cf6; /* Violet */
+  --accent: #ec4899;  /* Pink */
+  --highlight: #06b6d4; /* Cyan */
+  --text: #f3f4f6;
+}
+
+body {
+  margin: 0;
+  background-color: var(--bg-dark);
+  font-family: 'Outfit', sans-serif;
+  color: var(--text);
+  overflow-x: hidden;
+}
+
+/* --- Animated Background --- */
+.bg-gradient-mesh {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: -1;
+  background: 
+    radial-gradient(circle at 15% 50%, rgba(139, 92, 246, 0.15), transparent 25%), 
+    radial-gradient(circle at 85% 30%, rgba(236, 72, 153, 0.15), transparent 25%);
+  animation: pulseMesh 10s ease-in-out infinite alternate;
+}
+
+@keyframes pulseMesh {
+  0% { transform: scale(1); opacity: 0.8; }
+  100% { transform: scale(1.1); opacity: 1; }
+}
+
+/* --- 3D Navbar --- */
+.nav-3d {
+  position: fixed;
+  top: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 90%;
+  max-width: 1200px;
+  background: rgba(10, 10, 22, 0.6);
+  backdrop-filter: blur(16px);
+  border: 1px solid var(--glass-border);
+  border-radius: 20px;
+  padding: 1rem 2rem;
+  z-index: 1000;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+}
+
+.logo {
+  font-size: 1.8rem;
+  font-weight: 900;
+  background: linear-gradient(to right, #fff, var(--primary));
+  -webkit-background-clip: text;
+  color: transparent;
+  letter-spacing: -1px;
+}
+
+.nav-links {
+  display: flex;
+  gap: 2rem;
+}
+
+.nav-item {
+  color: rgba(255,255,255,0.7);
+  text-decoration: none;
+  font-weight: 500;
+  transition: all 0.3s;
+  position: relative;
+}
+
+.nav-item:hover {
+  color: var(--accent);
+  text-shadow: 0 0 10px rgba(236, 72, 153, 0.5);
+}
+
+.btn-3d {
+  background: linear-gradient(135deg, var(--primary), var(--accent));
+  border: none;
+  padding: 0.8rem 2rem;
+  border-radius: 50px;
+  color: white;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+  box-shadow: 0 4px 15px rgba(236, 72, 153, 0.4);
+}
+
+.btn-3d:hover {
+  transform: translateY(-2px) scale(1.05);
+  box-shadow: 0 8px 25px rgba(236, 72, 153, 0.6);
+}
+
+/* --- Hero Section with 3D Float --- */
+.hero-section {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  perspective: 1000px; /* Enables 3D space */
+  padding-top: 80px;
+}
+
+.hero-title {
+  font-size: 6rem;
+  font-weight: 900;
+  line-height: 1;
+  margin-bottom: 1rem;
+  text-transform: uppercase;
+  transform-style: preserve-3d;
+  animation: floatText 6s ease-in-out infinite;
+}
+
+.hero-title span {
+  display: block;
+  font-size: 8rem;
+  background: linear-gradient(to bottom, #fff 30%, rgba(255,255,255,0.2));
+  -webkit-background-clip: text;
+  color: transparent;
+  text-shadow: 0 10px 30px rgba(0,0,0,0.5);
+}
+
+.hero-title .highlight {
+  font-size: 8rem;
+  background: linear-gradient(135deg, var(--highlight), var(--primary));
+  -webkit-background-clip: text;
+  color: transparent;
+  font-style: italic;
+}
+
+@keyframes floatText {
+  0%, 100% { transform: rotateX(5deg) rotateY(-5deg) translateY(0); }
+  50% { transform: rotateX(-5deg) rotateY(5deg) translateY(-20px); }
+}
+
+/* --- 3D Cards (Gallery) --- */
+.gallery-section {
+  padding: 5rem 0;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.section-title {
+  font-size: 3rem;
+  text-align: center;
+  margin-bottom: 4rem;
+  font-weight: 700;
+}
+
+.gallery-grid {
+  display: flex;
+  gap: 2rem;
+  justify-content: center;
+  flex-wrap: wrap;
+  padding: 0 20px;
+}
+
+.card-3d {
+  width: 280px;
+  height: 380px;
+  position: relative;
+  border-radius: 20px;
+  overflow: hidden;
+  cursor: pointer;
+  transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.27);
+  box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+}
+
+.card-3d img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.card-3d::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.card-3d:hover {
+  transform: translateY(-15px) rotateY(10deg) scale(1.05);
+  box-shadow: 20px 20px 50px rgba(0,0,0,0.5), 
+              0 0 20px rgba(139, 92, 246, 0.4); /* Neon Glow */
+  z-index: 10;
+}
+
+.card-3d:hover::after { opacity: 1; }
+
+/* --- Moving Rotating Comments (Marquee) --- */
+.marquee-container {
+  padding: 6rem 0;
+  background: linear-gradient(to bottom, transparent, rgba(139, 92, 246, 0.05), transparent);
+  overflow: hidden;
+  position: relative;
+}
+
+.marquee-track {
+  display: flex;
+  gap: 2rem;
+  width: max-content;
+  animation: scrollLeft 20s linear infinite;
+}
+
+/* Duplicate track for seamless loop */
+.marquee-track:hover {
+  animation-play-state: paused; /* Stops moving when you hover to read */
+}
+
+@keyframes scrollLeft {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.comment-card {
+  width: 350px;
+  background: rgba(255, 255, 255, 0.03);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  padding: 2rem;
+  border-radius: 16px;
+  flex-shrink: 0;
+  user-select: none;
+  transition: background 0.3s;
+}
+
+.comment-card:hover {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: var(--primary);
+}
+
+.comment-text {
+  font-size: 1.1rem;
+  line-height: 1.5;
+  color: #d1d5db;
+  margin-bottom: 1rem;
+  font-style: italic;
+}
+
+.comment-author {
+  color: var(--highlight);
+  font-weight: 700;
+  text-transform: uppercase;
+  font-size: 0.9rem;
+  letter-spacing: 1px;
+}
+
+/* Footer */
+footer {
+  text-align: center;
+  padding: 4rem;
+  background: black;
+  color: #6b7280;
+  border-top: 1px solid #1f2937;
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+  .hero-title span { font-size: 4rem; }
+  .hero-title .highlight { font-size: 4rem; }
+  .nav-links { display: none; }
+  .nav-3d { width: 85%; }
+}
